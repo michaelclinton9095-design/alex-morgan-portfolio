@@ -115,6 +115,36 @@ export const Hero: React.FC = () => {
           { label: '3 Active Databases' },
           { label: '100% Production Ready' }
         ]}
+        playlist={[
+          {
+            id: 'summary',
+            title: 'Unified Master Showcase',
+            subtitle: 'Complete 3-App End-to-End Walkthrough',
+            url: '/videos/ALL-PROJECTS-SUMMARY.mp4',
+            badge: 'All 3 Apps'
+          },
+          {
+            id: 'redstore',
+            title: 'RedStore E-Commerce',
+            subtitle: 'Storefront, Dynamic Filtering, Cart & Admin KPI Dashboard',
+            url: '/videos/RedStore/MASTER-DEMO-RedStore.mp4',
+            badge: 'Master Demo'
+          },
+          {
+            id: 'codenest',
+            title: 'CodeNest Tech Editorial',
+            subtitle: 'Reader Feed, Markdown Engine, Comments & CMS Studio',
+            url: '/videos/CodeNest/MASTER-DEMO-CodeNest.mp4',
+            badge: 'Master Demo'
+          },
+          {
+            id: 'pulse',
+            title: 'Pulse Real-Time Chat',
+            subtitle: 'Instant Messaging, Sockets, Presence, Voice & Files',
+            url: '/videos/Pulse/MASTER-DEMO-Pulse.mp4',
+            badge: 'Master Demo'
+          }
+        ]}
       />
     </section>
   );

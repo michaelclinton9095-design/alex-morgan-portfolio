@@ -24,7 +24,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 md:p-6 bg-slate-950/80 backdrop-blur-md animate-in fade-in duration-200">
-      <div 
+      <div
         className="bg-white dark:bg-slate-900 rounded-2xl max-w-5xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 relative flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
@@ -65,11 +65,10 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           {project.demoUrl && (
             <button
               onClick={() => setActiveTab('live')}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold transition-all ${
-                activeTab === 'live'
+              className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold transition-all ${activeTab === 'live'
                   ? 'bg-sky-600 text-white shadow-sm'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
-              }`}
+                }`}
             >
               <Monitor className="w-4 h-4" />
               <span>Live Interactive App</span>
@@ -79,11 +78,10 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           {project.videoUrl && (
             <button
               onClick={() => setActiveTab('video')}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold transition-all ${
-                activeTab === 'video'
+              className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold transition-all ${activeTab === 'video'
                   ? 'bg-sky-600 text-white shadow-sm'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
-              }`}
+                }`}
             >
               <Video className="w-4 h-4" />
               <span>Recorded Video Demo</span>
@@ -92,11 +90,10 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
           <button
             onClick={() => setActiveTab('overview')}
-            className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold transition-all ${
-              activeTab === 'overview'
+            className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold transition-all ${activeTab === 'overview'
                 ? 'bg-sky-600 text-white shadow-sm'
                 : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
-            }`}
+              }`}
           >
             <Layers className="w-4 h-4" />
             <span>Architecture & Specs</span>
@@ -155,71 +152,80 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               </video>
             </div>
 
-            {/* Video Selection Grid: Master Walkthrough + Feature Clips */}
-            <div>
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-                  Select Demo Recording:
+            {/* Video Selection Grid: Master Walkthrough + Feature Clips (if available) */}
+            {project.featureVideos && project.featureVideos.length > 0 ? (
+              <div>
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+                    Select Demo Recording:
+                  </span>
+                  <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                    Hardware H.264 / AVC1 • 30 FPS • 1080p
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2">
+                  {/* Master Walkthrough Button */}
+                  <button
+                    type="button"
+                    onClick={() => setSelectedVideoUrl(project.videoUrl || '')}
+                    className={`p-2.5 rounded-xl text-left border transition-all flex flex-col justify-between ${(selectedVideoUrl === project.videoUrl || !selectedVideoUrl)
+                        ? 'bg-sky-600/10 border-sky-500 text-sky-700 dark:text-sky-300 ring-1 ring-sky-500/30'
+                        : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700/80 hover:border-slate-400 dark:hover:border-slate-600 text-slate-700 dark:text-slate-300'
+                      }`}
+                  >
+                    <div className="flex items-center justify-between gap-1 mb-1">
+                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 uppercase tracking-wider">
+                        Master Demo
+                      </span>
+                      <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400">
+                        0:12
+                      </span>
+                    </div>
+                    <span className="text-xs font-semibold line-clamp-1">
+                      Complete Walkthrough
+                    </span>
+                  </button>
+
+                  {/* Feature-Specific Videos */}
+                  {project.featureVideos?.map((feat) => {
+                    const isCurrent = selectedVideoUrl === feat.url;
+                    return (
+                      <button
+                        key={feat.id}
+                        type="button"
+                        onClick={() => setSelectedVideoUrl(feat.url)}
+                        className={`p-2.5 rounded-xl text-left border transition-all flex flex-col justify-between ${isCurrent
+                            ? 'bg-sky-600/10 border-sky-500 text-sky-700 dark:text-sky-300 ring-1 ring-sky-500/30'
+                            : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700/80 hover:border-slate-400 dark:hover:border-slate-600 text-slate-700 dark:text-slate-300'
+                          }`}
+                      >
+                        <div className="flex items-center justify-between gap-1 mb-1">
+                          <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-mono">
+                            {feat.id}
+                          </span>
+                          <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400">
+                            {feat.duration}
+                          </span>
+                        </div>
+                        <span className="text-xs font-semibold line-clamp-1">
+                          {feat.title}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ) : (
+              <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 px-1 pt-1">
+                <span className="font-semibold text-slate-700 dark:text-slate-300">
+                  Full Application Master Walkthrough Demo
                 </span>
-                <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                <span className="font-mono text-[11px]">
                   Hardware H.264 / AVC1 • 30 FPS • 1080p
                 </span>
               </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2">
-                {/* Master Walkthrough Button */}
-                <button
-                  type="button"
-                  onClick={() => setSelectedVideoUrl(project.videoUrl || '')}
-                  className={`p-2.5 rounded-xl text-left border transition-all flex flex-col justify-between ${
-                    (selectedVideoUrl === project.videoUrl || !selectedVideoUrl)
-                      ? 'bg-sky-600/10 border-sky-500 text-sky-700 dark:text-sky-300 ring-1 ring-sky-500/30'
-                      : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700/80 hover:border-slate-400 dark:hover:border-slate-600 text-slate-700 dark:text-slate-300'
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-1 mb-1">
-                    <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 uppercase tracking-wider">
-                      Master Demo
-                    </span>
-                    <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400">
-                      0:12
-                    </span>
-                  </div>
-                  <span className="text-xs font-semibold line-clamp-1">
-                    Complete Walkthrough
-                  </span>
-                </button>
-
-                {/* Feature-Specific Videos */}
-                {project.featureVideos?.map((feat) => {
-                  const isCurrent = selectedVideoUrl === feat.url;
-                  return (
-                    <button
-                      key={feat.id}
-                      type="button"
-                      onClick={() => setSelectedVideoUrl(feat.url)}
-                      className={`p-2.5 rounded-xl text-left border transition-all flex flex-col justify-between ${
-                        isCurrent
-                          ? 'bg-sky-600/10 border-sky-500 text-sky-700 dark:text-sky-300 ring-1 ring-sky-500/30'
-                          : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700/80 hover:border-slate-400 dark:hover:border-slate-600 text-slate-700 dark:text-slate-300'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between gap-1 mb-1">
-                        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-mono">
-                          {feat.id}
-                        </span>
-                        <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400">
-                          {feat.duration}
-                        </span>
-                      </div>
-                      <span className="text-xs font-semibold line-clamp-1">
-                        {feat.title}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+            )}
           </div>
         )}
 

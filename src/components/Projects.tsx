@@ -134,7 +134,7 @@ export const Projects: React.FC = () => {
                       <button
                         onClick={() => setActiveVideo({
                           url: project.videoUrl!,
-                          title: `${project.title} — Verified Demo`,
+                          title: `${project.title} — Demo`,
                           subtitle: project.tagline
                         })}
                         title="Watch Video Demo"

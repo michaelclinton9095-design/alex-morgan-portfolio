@@ -36,7 +36,7 @@ flowchart TD
     Exp["Professional Experience (Apex Cloud Platforms 2022-Present)"]
     Projects["Featured Projects Showcase with Video Demos"]
     Contact["Contact & Freelance Consultation Form"]
-    Admin["Portfolio Studio CMS (Profile & Projects Editor)"]
+    Footer["Footer & Credentials"]
   end
 
   subgraph State_Management["Reactive State Architecture"]
@@ -86,8 +86,9 @@ Each project card links directly to:
 - **Source Code Repository:** Clean links to GitHub source code.
 - **Embedded Demonstration Videos:** Instant access to 24 curated high-definition video walkthroughs and master feature reels.
 
-### ⚙️ Portfolio Studio CMS
-- Client-side administration hub allowing instant in-browser updates to profile details, biographical paragraphs, skills inventory, and projects.
+### ⚡ 100% Frontend-Driven Architecture (`portfolioData.ts`)
+- Pure client-side static application where all content is dynamically configured in `src/data/portfolioData.ts`.
+- Zero backend dependencies, zero authentication hurdles, and zero database latency for the personal portfolio.
 - Decoupled from stale `localStorage` locks to guarantee instant Vite Hot Module Replacement (HMR) upon code updates.
 
 ---
@@ -130,11 +131,7 @@ personal-portfolio/
 │   ├── data/
 │   │   └── portfolioData.ts      # Profile, projects, experience & skills data
 │   ├── pages/
-│   │   ├── HomePage.tsx          # Public single-page portfolio layout
-│   │   └── admin/
-│   │       ├── AdminDashboard.tsx# Portfolio Studio management dashboard
-│   │       ├── AdminProjects.tsx # Project portfolio editor
-│   │       └── AdminSkills.tsx   # Skill matrix editor
+│   │   └── PublicPortfolio.tsx   # Public single-page portfolio layout
 │   ├── types/
 │   │   └── index.ts              # Global TypeScript interfaces and schemas
 │   ├── App.tsx               # Root router and layout container

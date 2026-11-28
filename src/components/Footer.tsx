@@ -73,7 +73,7 @@ export const Footer: React.FC = () => {
         {/* Bottom copyright line */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 dark:text-slate-500 gap-2">
           <p>© {currentYear} All rights reserved. Built with modern TypeScript, React 19, and Tailwind CSS.</p>
-          <p>Master's in Computer Science • Organization: X</p>
+          <p>{profile.qualification} • Organization: {profile.organization}</p>
         </div>
       </div>
     </footer>
